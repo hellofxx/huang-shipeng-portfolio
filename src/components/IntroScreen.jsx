@@ -42,7 +42,7 @@ export default function IntroScreen({ onEnter }) {
   return (
     <div className={`intro-screen ${exiting ? "intro-exit" : ""}`} onClick={handleEnter}>
       <div className="intro-bg">
-        <img src="/green-cyber-hero.jpg" alt="" />
+        <img src={`${import.meta.env.BASE_URL}green-cyber-hero.jpg`} alt="" />
       </div>
       <div className="intro-bg-overlay" />
       <div className="intro-bg-vignette" />
@@ -120,7 +120,7 @@ export default function IntroScreen({ onEnter }) {
               <span className="intro-name-en">{profile.nameEn}</span>
               <span className="intro-name-divider" />
               <div className="intro-mini-photo">
-                <img src="/id-photo.jpg" alt={profile.name} />
+                <img src={`${import.meta.env.BASE_URL}id-photo.jpg`} alt={profile.name} />
                 <div className="intro-mini-photo-ring" />
               </div>
             </div>

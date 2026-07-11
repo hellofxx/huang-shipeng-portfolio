@@ -22,7 +22,7 @@ export default function About() {
           <div className="about-portrait reveal reveal-delay-1">
             <div className="portrait">
               <img
-                src="/id-photo.jpg"
+                src={`${import.meta.env.BASE_URL}id-photo.jpg`}
                 alt={profile.name}
                 className="portrait-photo"
               />

@@ -9,7 +9,11 @@ export default function Hero() {
   return (
     <section className="hero" id="home">
       {/* Hero Banner Background Image */}
-      <div className="hero-banner-bg" aria-hidden="true" />
+      <div
+        className="hero-banner-bg"
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}hero-banner.jpg)` }}
+      />
       <div className="hero-banner-overlay" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
       <div className="hero-glow-2" aria-hidden="true" />
@@ -135,7 +139,7 @@ export default function Hero() {
           <div className="hero-person">
             <div className="hero-person-photo">
               <img
-                src="/id-photo.jpg"
+                src={`${import.meta.env.BASE_URL}id-photo.jpg`}
                 alt={profile.name}
                 className="hero-photo-img"
               />

@@ -161,7 +161,10 @@ export default function Background() {
 
   return (
     <div className="bg" aria-hidden="true">
-      <div className="bg-image" />
+      <div
+        className="bg-image"
+        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}hero-banner.jpg)` }}
+      />
       <canvas ref={canvasRef} className="bg-canvas" />
       {hasVideo && (
         <video

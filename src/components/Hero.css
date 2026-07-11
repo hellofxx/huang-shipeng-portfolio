@@ -16,7 +16,6 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('/hero-banner.jpg');
   background-size: cover;
   background-position: center 45%;
   opacity: 0.6;
