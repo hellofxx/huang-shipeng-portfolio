@@ -1,0 +1,83 @@
+{
+  "data": [
+    {
+      "id": "page-homepage",
+      "title": "首页",
+      "type": "page",
+      "version": 2,
+      "createdAt": 1752189600000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/homepage.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "酸性绿赛博AI主视觉",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752189600000,
+      "canvasData": {
+        "x": 0,
+        "y": 1296
+      },
+      "devMetadata": {
+        "imageSrc": "assets/green-cyber-hero.jpg"
+      }
+    },
+    {
+      "id": "image-002",
+      "title": "证件照（蓝底）",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752189600000,
+      "canvasData": {
+        "x": 620,
+        "y": 1298
+      },
+      "devMetadata": {
+        "imageSrc": "assets/id-photo.jpg"
+      }
+    },
+    {
+      "id": "image-004",
+      "title": "证件照（去底透明）",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752189600000,
+      "canvasData": {
+        "x": 1240,
+        "y": 1298
+      },
+      "devMetadata": {
+        "imageSrc": "assets/id-photo.png"
+      }
+    },
+    {
+      "id": "image-003",
+      "title": "旧版主视觉（备用）",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752189600000,
+      "canvasData": {
+        "x": 1860,
+        "y": 1298
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-banner.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "desktop",
+    "projectName": "AI Researcher Portfolio",
+    "designLibrary": null,
+    "showEdge": false
+  }
+}

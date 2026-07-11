@@ -1,0 +1,16 @@
+.main {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease) 0.2s, transform 0.8s var(--ease) 0.2s;
+}
+
+.main-entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.main-top-spacer {
+  height: clamp(60px, 8vh, 100px);
+}

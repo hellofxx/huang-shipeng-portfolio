@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "id": "image-001",
+      "title": "学术研究者宣传海报",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752162000000,
+      "canvasData": {
+        "x": 0,
+        "y": 0
+      },
+      "devMetadata": {
+        "imageSrc": "assets/academic-researcher-promo.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "freeSize",
+    "projectName": "学术研究者宣传海报"
+  }
+}

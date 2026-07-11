@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUANG SHIPENG · AI Researcher Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style id="theme-vars">
+/* ============================================================
+   Brand CSS — Acid Green Cyberpunk AI Researcher Portfolio
+   ============================================================ */
+:root {
+  --color-primary: #7CFC00;
+  --color-primary-dark: #5CB300;
+  --color-primary-light: #9FFF33;
+  --color-primary-glow: rgba(124, 252, 0, 0.45);
+  --color-primary-soft: rgba(124, 252, 0, 0.08);
+  --color-primary-dim: rgba(124, 252, 0, 0.12);
+  --color-bg: #050800;
+  --color-bg-elevated: #0a1000;
+  --color-surface: rgba(10, 20, 0, 0.7);
+  --color-surface-solid: #0a1200;
+  --color-surface-hover: rgba(15, 30, 0, 0.8);
+  --color-border: rgba(124, 252, 0, 0.2);
+  --color-border-subtle: rgba(124, 252, 0, 0.08);
+  --color-border-strong: rgba(124, 252, 0, 0.4);
+  --color-text-primary: #F0FFE0;
+  --color-text-secondary: #A8CC88;
+  --color-text-muted: #5A7A3A;
+  --state-success: #7CFC00;
+  --state-warning: #EAB308;
+  --state-error: #EF4444;
+  --state-info: #00E5FF;
+  --font-display: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace;
+  --text-hero: clamp(52px, 9vw, 130px);
+  --text-h1: clamp(36px, 5vw, 64px);
+  --text-h2: clamp(26px, 3.2vw, 40px);
+  --text-h3: clamp(18px, 1.8vw, 24px);
+  --text-body: 15px;
+  --text-body-lg: 17px;
+  --text-caption: 13px;
+  --text-micro: 11px;
+  --max-width: 1400px;
+  --page-gutter: clamp(24px, 4vw, 64px);
+  --section-padding-y: clamp(90px, 11vh, 150px);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+  --glow-primary: 0 0 30px rgba(124,252,0,0.25);
+  --glow-strong: 0 0 60px rgba(124,252,0,0.4);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-floating: 0 8px 40px rgba(0,0,0,0.5);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-accent: #7CFC00;
+  --color-accent-dim: rgba(124,252,0,0.12);
+  --color-accent-glow: rgba(124,252,0,0.45);
+  --color-accent-strong: #9FFF33;
+}
+.dark {
+  --color-primary: #7CFC00;
+  --color-bg: #050800;
+  --color-surface: rgba(10, 20, 0, 0.7);
+  --color-text-primary: #F0FFE0;
+  --color-text-secondary: #A8CC88;
+}
+    </style>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--color-primary);
+    --color-accent: var(--color-primary);
+  }
+  @layer base {
+    body { background: var(--color-bg); color: var(--color-text-primary); font-family: var(--font-body); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+    ::selection { background: var(--color-primary); color: var(--color-bg); }
+  }
+    </style>
+    <style>
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen antialiased overflow-x-hidden">
+    <main class="relative">
+
+        <!-- ============ GLOBAL SCAN LINE ============ -->
+        <div class="fixed inset-0 z-[100] pointer-events-none overflow-hidden">
+            <div class="absolute left-0 right-0 h-px" style="top:0; background: linear-gradient(90deg, transparent, var(--color-primary), transparent); opacity:0.4; animation: g-scan 6s linear infinite;"></div>
+        </div>
+
+        <!-- ============ NOISE OVERLAY ============ -->
+        <svg class="fixed inset-0 w-full h-full pointer-events-none z-[99]" style="opacity:0.025;">
+            <filter id="noiseF"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves=3 stitchTiles="stitch"/></filter>
+            <rect width="100%" height="100%" filter="url(#noiseF)"/>
+        </svg>
+
+        <!-- ============ NAVBAR ============ -->
+        <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+            <div class="mx-auto flex items-center justify-between" style="max-width: var(--max-width); padding: 16px var(--page-gutter);">
+                <a href="#hero" class="flex items-center gap-2.5 no-underline">
+                    <span class="inline-flex items-center justify-center font-bold font-mono text-[11px] tracking-widest" style="width:34px;height:34px;border:1px solid var(--color-border-strong);color:var(--color-primary);box-shadow:0 0 12px var(--color-primary-soft);">AI</span>
+                    <span class="hidden sm:block">
+                        <span class="block text-sm font-bold" style="color: var(--color-text-primary);">SHIPENG</span>
+                        <span class="block text-[9px] font-mono tracking-[0.2em]" style="color:var(--color-text-muted);">AI RESEARCHER · EMBODIED INTELLIGENCE</span>
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#research" class="nav-link" data-nav>研究</a>
+                    <a href="#about" class="nav-link" data-nav>关于</a>
+                    <a href="#projects" class="nav-link" data-nav>项目</a>
+                    <a href="#contact" class="nav-link" data-nav>联系</a>
+                </div>
+                <a href="#contact" class="cta-btn inline-flex items-center gap-2" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;padding:9px 18px;border:1px solid var(--color-border-strong);color:var(--color-primary);text-decoration:none;border-radius:var(--radius-sm);background:var(--color-primary-dim);box-shadow:0 0 16px var(--color-primary-soft);transition:all .2s var(--ease-out);">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--color-primary);box-shadow:0 0 6px var(--color-primary);"></span>
+                    CONTACT
+                </a>
+            </div>
+        </nav>
+
+        <!-- ============ HERO · FULL-SCREEN LANDING PAGE ============ -->
+        <section id="hero" class="relative w-full overflow-hidden" style="height:100vh;min-height:700px;cursor:pointer;">
+            <!-- Background image -->
+            <div id="hero-bg" class="absolute inset-0 z-0">
+                <img src="../assets/green-cyber-hero.jpg" alt="" class="w-full h-full object-cover object-center" />
+                <!-- Very heavy darkening to hide AI face, keep green glow atmosphere -->
+                <div class="absolute inset-0" style="background:
+                    linear-gradient(to right, rgba(5,8,0,0.99) 0%, rgba(5,8,0,0.98) 20%, rgba(5,8,0,0.96) 40%, rgba(5,8,0,0.97) 55%, rgba(5,8,0,0.85) 70%, rgba(5,8,0,0.90) 100%),
+                    linear-gradient(to bottom, rgba(5,8,0,0.6) 0%, rgba(5,8,0,0.3) 20%, rgba(5,8,0,0.3) 50%, rgba(5,8,0,0.65) 75%, var(--color-bg) 100%),
+                    radial-gradient(ellipse at 78% 45%, rgba(124,252,0,0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 15% 85%, rgba(124,252,0,0.03) 0%, transparent 40%);
+                "></div>
+            </div>
+            <!-- Grid overlay -->
+            <div class="absolute inset-0 z-[1] opacity-[0.03]" style="background-image:linear-gradient(var(--color-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-primary) 1px, transparent 1px);background-size:60px 60px;"></div>
+
+            <!-- LEFT EDGE vertical label -->
+            <div class="absolute left-0 top-0 bottom-0 z-20 w-10 sm:w-12 pointer-events-none flex flex-col justify-between py-10 hidden sm:flex">
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-px h-10" style="background:linear-gradient(to bottom, var(--color-primary), transparent);"></div>
+                    <span class="text-[7px] font-mono tracking-widest" style="color:var(--color-primary);writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);">SYS.ONLINE / 2025</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-1.5 h-1.5 rotate-45" style="border:1px solid var(--color-primary);"></div>
+                    <div class="w-px flex-1 min-h-[80px]" style="background:linear-gradient(to bottom, var(--color-primary), transparent, var(--color-primary));"></div>
+                    <div class="w-1.5 h-1.5 rotate-45" style="border:1px solid var(--color-primary);"></div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-[7px] font-mono font-bold tracking-[0.3em]" style="color:var(--color-primary);writing-mode:vertical-rl;text-orientation:mixed;text-shadow:0 0 6px var(--color-primary-glow);">EMBODIED AI · WORLD MODEL · 3D GEN · DATA-CENTRIC</span>
+                    <div class="w-px h-10" style="background:linear-gradient(to top, var(--color-primary), transparent);"></div>
+                </div>
+            </div>
+
+            <!-- Hero Content -->
+            <div id="hero-content" style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;padding-top:80px;padding-bottom:70px;">
+                <div style="position:relative;height:100%;max-width:var(--max-width);margin:0 auto;padding:0 var(--page-gutter);display:flex;align-items:center;">
+
+                    <!-- LEFT: Text Content (with right padding to make room for portrait) -->
+                    <div style="display:flex;flex-direction:column;gap:20px;max-width:620px;padding-right:20px;">
+                        <!-- Status eyebrow -->
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span style="position:relative;display:inline-flex;height:8px;width:8px;">
+                                <span style="position:absolute;display:inline-flex;height:100%;width:100%;border-radius:9999px;opacity:0.6;background:var(--color-primary);animation:pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;"></span>
+                                <span style="position:relative;display:inline-flex;border-radius:9999px;height:8px;width:8px;background:var(--color-primary);box-shadow:0 0 10px var(--color-primary);"></span>
+                            </span>
+                            <span style="font-size:11px;font-family:var(--font-mono);font-weight:700;letter-spacing:0.35em;color:var(--color-primary);text-shadow:0 0 10px var(--color-primary-glow);">SYSTEM ONLINE · PORTFOLIO v2.0</span>
+                        </div>
+
+                        <!-- Name block -->
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <h1 style="font-family:var(--font-display);font-size:clamp(48px,7vw,96px);font-weight:900;line-height:0.9;letter-spacing:-0.045em;color:var(--color-text-primary);text-shadow:0 0 60px rgba(124,252,0,0.2);margin:0;">
+                                黄世鹏
+                            </h1>
+                            <p style="font-size:18px;font-weight:700;letter-spacing:0.15em;font-family:var(--font-mono);color:var(--color-text-secondary);margin:0;">
+                                HUANG <span style="color:var(--color-primary);">SHIPENG</span>
+                            </p>
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                                <span style="font-size:10px;font-family:var(--font-mono);font-weight:700;letter-spacing:0.2em;padding:4px 8px;color:var(--color-primary);background:var(--color-primary-dim);border:1px solid var(--color-border);">M.S. CANDIDATE</span>
+                                <span style="font-size:10px;font-family:var(--font-mono);font-weight:700;letter-spacing:0.2em;padding:4px 8px;color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">COMPUTER SCIENCE</span>
+                                <span style="font-size:10px;font-family:var(--font-mono);font-weight:700;letter-spacing:0.2em;padding:4px 8px;color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">ZHENGZHOU UNIV.</span>
+                            </div>
+                        </div>
+
+                        <!-- Tagline -->
+                        <div style="display:flex;flex-direction:column;gap:8px;max-width:560px;">
+                            <p style="font-size:clamp(16px,2vw,20px);line-height:1.6;font-weight:300;color:var(--color-text-primary);margin:0;">
+                                让机器<span style="color:var(--color-primary);font-weight:700;text-shadow:0 0 20px var(--color-primary-glow);">看见三维世界</span>，<br/>
+                                在开放环境中<span style="color:var(--color-primary);font-weight:700;text-shadow:0 0 20px var(--color-primary-glow);">持续学习与推理</span>。
+                            </p>
+                            <p style="font-size:11px;font-family:var(--font-mono);letter-spacing:0.03em;color:var(--color-text-muted);margin:0;">
+                                // Perceive, understand, and interact with the 3D world.
+                            </p>
+                        </div>
+
+                        <!-- Keyword tags -->
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                            <span class="tag-chip" style="color:var(--color-primary);border-color:var(--color-border-strong);">Embodied AI</span>
+                            <span class="tag-chip">World Model</span>
+                            <span class="tag-chip">3D Generation</span>
+                            <span class="tag-chip">VLA</span>
+                            <span class="tag-chip">Data-Centric AI</span>
+                        </div>
+
+                        <!-- CTA buttons -->
+                        <div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap;">
+                            <a href="#research" style="font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:0.12em;padding:14px 28px;background:var(--color-primary);color:var(--color-bg);border-radius:var(--radius-sm);text-decoration:none;box-shadow:0 0 28px var(--color-primary-glow);display:inline-flex;align-items:center;gap:8px;transition:all .2s var(--ease-out);" onmouseenter="this.style.boxShadow='0 0 44px var(--color-primary-glow)';this.style.transform='translateY(-2px)';" onmouseleave="this.style.boxShadow='0 0 28px var(--color-primary-glow)';this.style.transform='translateY(0)';">
+                                <i data-lucide="arrow-down-right" style="width:14px;height:14px;"></i>
+                                ENTER PORTFOLIO
+                            </a>
+                            <a href="#about" style="font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.1em;padding:14px 24px;background:transparent;color:var(--color-text-primary);border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s var(--ease-out);" onmouseenter="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)';this.style.background='var(--color-primary-dim)';" onmouseleave="this.style.borderColor='var(--color-border-strong)';this.style.color='var(--color-text-primary)';this.style.background='transparent';">
+                                <i data-lucide="user" style="width:14px;height:14px;"></i>
+                                ABOUT ME
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Portrait HUD - absolutely positioned to guarantee placement -->
+                    <div id="hero-portrait" style="position:absolute;right:var(--page-gutter);top:50%;transform:translateY(-50%);width:280px;height:360px;flex-shrink:0;">
+                        <!-- HUD corner brackets -->
+                        <div style="position:absolute;top:0;left:0;width:40px;height:40px;border-top:2px solid var(--color-primary);border-left:2px solid var(--color-primary);"></div>
+                        <div style="position:absolute;top:0;right:0;width:40px;height:40px;border-top:2px solid var(--color-primary);border-right:2px solid var(--color-primary);"></div>
+                        <div style="position:absolute;bottom:0;left:0;width:40px;height:40px;border-bottom:2px solid var(--color-primary);border-left:2px solid var(--color-primary);"></div>
+                        <div style="position:absolute;bottom:0;right:0;width:40px;height:40px;border-bottom:2px solid var(--color-primary);border-right:2px solid var(--color-primary);"></div>
+
+                        <!-- Outer thin frame -->
+                        <div style="position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px solid var(--color-border);pointer-events:none;"></div>
+
+                        <!-- Data labels at corners -->
+                        <div style="position:absolute;top:12px;left:12px;font-size:8px;font-family:var(--font-mono);line-height:1.4;">
+                            <div style="color:var(--color-primary);">ID: <span style="color:var(--color-text-secondary);">0x7CFC00</span></div>
+                            <div style="color:var(--color-text-muted);">SUBJECT VERIFIED</div>
+                        </div>
+                        <div style="position:absolute;top:12px;right:12px;font-size:8px;font-family:var(--font-mono);text-align:right;line-height:1.4;">
+                            <div style="color:var(--color-text-muted);">STATUS</div>
+                            <div style="color:var(--color-primary);">&#9679; ACTIVE</div>
+                        </div>
+                        <div style="position:absolute;bottom:12px;left:12px;font-size:8px;font-family:var(--font-mono);line-height:1.4;">
+                            <div style="color:var(--color-text-muted);">TRACK</div>
+                            <div style="color:var(--color-text-secondary);">CS &middot; AI</div>
+                        </div>
+                        <div style="position:absolute;bottom:12px;right:12px;font-size:8px;font-family:var(--font-mono);text-align:right;line-height:1.4;">
+                            <div style="color:var(--color-text-muted);">YEAR</div>
+                            <div style="color:var(--color-text-secondary);">2025</div>
+                        </div>
+
+                        <!-- Circular portrait centered in frame — photo-forward with cyber HUD overlay -->
+                        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;height:220px;">
+                            <div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--color-primary);box-shadow:0 0 40px var(--color-primary-glow), 0 0 100px rgba(124,252,0,0.2), inset 0 0 40px rgba(124,252,0,0.12);">
+                                <img src="../assets/id-photo.png" alt="黄世鹏" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:1;" />
+                                <!-- Soft edge vignette — keeps face visible -->
+                                <div style="position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 80% at 50% 42%, transparent 50%, rgba(5,8,0,0.35) 78%, rgba(5,8,0,0.7) 95%);"></div>
+                                <!-- Subtle green tint overlay — maintains cyberpunk feel -->
+                                <div style="position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 35%, rgba(124,252,0,0.06) 0%, rgba(124,252,0,0.03) 80%);mix-blend-mode:overlay;"></div>
+                                <!-- Fine scan lines — very subtle -->
+                                <div style="position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(124,252,0,0.02) 3px, rgba(124,252,0,0.02) 4px);"></div>
+                                <!-- Inner ring -->
+                                <div style="position:absolute;top:12px;left:12px;right:12px;bottom:12px;border-radius:50%;border:1px solid rgba(124,252,0,0.2);pointer-events:none;z-index:5;"></div>
+                                <!-- Rotating conic ring -->
+                                <div style="position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:6;background:conic-gradient(from 0deg, transparent 0deg, rgba(124,252,0,0.35) 40deg, transparent 90deg, rgba(124,252,0,0.12) 180deg, transparent 240deg, rgba(124,252,0,0.25) 330deg, transparent 360deg);mask:radial-gradient(closest-side, transparent 92%, #000 94%, #000 100%);-webkit-mask:radial-gradient(closest-side, transparent 92%, #000 94%, #000 100%);animation:spin 14s linear infinite;"></div>
+                            </div>
+                            <!-- Crosshair ticks -->
+                            <div style="position:absolute;top:0;left:50%;transform:translateX(-50%) translateY(-12px);width:1px;height:16px;background:var(--color-primary);"></div>
+                            <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%) translateY(12px);width:1px;height:16px;background:var(--color-primary);"></div>
+                            <div style="position:absolute;left:0;top:50%;transform:translateY(-50%) translateX(-12px);width:16px;height:1px;background:var(--color-primary);"></div>
+                            <div style="position:absolute;right:0;top:50%;transform:translateY(-50%) translateX(12px);width:16px;height:1px;background:var(--color-primary);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagonal light streaks -->
+            <div class="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
+                <div class="absolute" style="top:20%;left:-10%;width:55%;height:1px;background:linear-gradient(90deg,transparent,var(--color-primary),transparent);transform:rotate(-10deg);opacity:.15;animation:streak 7s ease-in-out infinite;"></div>
+                <div class="absolute" style="top:80%;right:-5%;width:40%;height:1px;background:linear-gradient(90deg,transparent,var(--color-primary),transparent);transform:rotate(15deg);opacity:.1;animation:streak 8s ease-in-out infinite 2s;"></div>
+            </div>
+
+            <!-- Enter flash effect (triggered by JS) -->
+            <div id="hero-flash" style="position:absolute;inset:0;z-index:25;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(124,252,0,0.12) 50%,transparent 100%);opacity:0;"></div>
+
+            <!-- Scan line on enter -->
+            <div id="hero-scanline" style="position:absolute;left:0;right:0;top:0;height:2px;z-index:26;pointer-events:none;background:linear-gradient(90deg,transparent,var(--color-primary),transparent);box-shadow:0 0 20px var(--color-primary-glow),0 0 60px var(--color-primary-glow);opacity:0;"></div>
+
+            <!-- Enter prompt + Scroll indicator -->
+            <div id="hero-enter-hint" style="position:absolute;bottom:48px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;transition:opacity 0.4s ease;">
+                <span style="font-size:11px;font-family:var(--font-mono);font-weight:700;letter-spacing:0.3em;color:var(--color-primary);text-shadow:0 0 10px var(--color-primary-glow);animation:enter-pulse 2s ease-in-out infinite;">
+                    点击任意位置 或 滚动 进入
+                </span>
+                <span style="font-size:8px;font-family:var(--font-mono);letter-spacing:0.25em;color:var(--color-text-muted);">CLICK ANYWHERE OR SCROLL TO ENTER</span>
+                <div style="width:1px;height:36px;position:relative;overflow:hidden;background:var(--color-border);margin-top:6px;">
+                    <div style="width:100%;position:absolute;top:0;height:100%;background:var(--color-primary);animation:scroll-bar 2s ease-in-out infinite;box-shadow:0 0 8px var(--color-primary-glow);"></div>
+                </div>
+                <div style="width:12px;height:12px;border-right:2px solid var(--color-primary);border-bottom:2px solid var(--color-primary);transform:rotate(45deg);animation:arrow-bounce 1.5s ease-in-out infinite;opacity:0.7;margin-top:2px;"></div>
+            </div>
+        </section>
+
+        <!-- ============ 01 · RESEARCH DIRECTIONS ============ -->
+        <section id="research" class="relative" style="padding:var(--section-padding-y) 0 0;background:var(--color-bg);">
+            <div class="mx-auto" style="max-width:var(--max-width);padding:0 var(--page-gutter);">
+                <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+                    <span class="text-[10px] font-mono tracking-[0.2em]" style="color:var(--color-primary);">01 / 03</span>
+                    <span class="text-[10px] font-mono tracking-[0.2em]" style="color:var(--color-text-muted);">— RESEARCH</span>
+                </div>
+                <div class="flex flex-col gap-1 mb-10 sm:mb-14">
+                    <h2 style="font-family:var(--font-display);font-size:var(--text-h2);font-weight:800;line-height:1.15;letter-spacing:-0.015em;color:var(--color-text-primary);">研究方向</h2>
+                    <span class="text-[11px] font-mono tracking-[0.1em]" style="color:var(--color-text-muted);">THREE CORE RESEARCH AREAS · CURRENTLY ACTIVE</span>
+                </div>
+
+                <div class="relative rounded-sm p-5 sm:p-7 backdrop-blur-xl" style="background:linear-gradient(135deg, rgba(8,18,0,0.92) 0%, rgba(5,12,0,0.88) 100%);border:1px solid var(--color-border-strong);box-shadow:var(--glow-primary), inset 0 1px 0 rgba(124,252,0,0.1);">
+                    <!-- Corner brackets -->
+                    <div class="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2" style="border-color:var(--color-primary);"></div>
+                    <div class="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2" style="border-color:var(--color-primary);"></div>
+                    <div class="absolute -bottom-px -left-px w-5 h-5 border-b-2 border-l-2" style="border-color:var(--color-primary);"></div>
+                    <div class="absolute -bottom-px -right-px w-5 h-5 border-b-2 border-r-2" style="border-color:var(--color-primary);"></div>
+
+                    <!-- Panel header -->
+                    <div class="flex items-center justify-between mb-5 sm:mb-6 pb-4" style="border-bottom:1px solid var(--color-border-subtle);">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 flex items-center justify-center rounded-sm" style="background:var(--color-primary-dim);border:1px solid var(--color-border);">
+                                <i data-lucide="cpu" class="w-4 h-4" style="color:var(--color-primary);"></i>
+                            </div>
+                            <div class="flex flex-col">
+                                <p class="text-[11px] font-mono font-black tracking-[0.2em] leading-none" style="color:var(--color-primary);text-shadow:0 0 8px var(--color-primary-glow);">CORE AREAS</p>
+                                <p class="text-[9px] font-mono tracking-wider mt-1" style="color:var(--color-text-muted);">研究兴趣与技术路径</p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] sm:text-[9px] font-mono px-2.5 py-1 rounded-sm flex items-center gap-1.5" style="background:var(--color-primary-dim);color:var(--color-primary);border:1px solid var(--color-border);">
+                            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--color-primary);"></span>
+                            ACTIVE
+                        </span>
+                    </div>
+
+                    <!-- Direction cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                        <!-- 01 -->
+                        <div class="relative pl-10 sm:pl-12 py-3 group" style="border-left:1px solid var(--color-border-subtle);">
+                            <span class="absolute left-0 top-1 text-4xl sm:text-5xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.12);-webkit-text-stroke:1px rgba(124,252,0,0.3);">01</span>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <div class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--color-primary);box-shadow:0 0 8px var(--color-primary);"></div>
+                                <p class="text-sm sm:text-base font-black tracking-wide whitespace-nowrap" style="color:var(--color-text-primary);">空间具身智能</p>
+                            </div>
+                            <p class="text-[10px] font-mono mb-3" style="color:var(--color-text-muted);letter-spacing:0.08em;">EMBODIED SPATIAL INTELLIGENCE</p>
+                            <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--color-text-secondary);">构建具备三维感知、世界理解与动作规划能力的具身智能体，打通感知到决策的闭环。</p>
+                            <div class="flex flex-wrap gap-1 mb-3">
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">世界模型</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">三维生成</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">具身VLA大模型</span>
+                            </div>
+                            <div class="h-0.5 rounded-full overflow-hidden" style="background:rgba(124,252,0,0.1);">
+                                <div class="h-full rounded-full" style="width:95%;background:linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));box-shadow:0 0 8px var(--color-primary-glow);"></div>
+                            </div>
+                        </div>
+                        <!-- 02 -->
+                        <div class="relative pl-10 sm:pl-12 py-3 group" style="border-left:1px solid var(--color-border-subtle);">
+                            <span class="absolute left-0 top-1 text-4xl sm:text-5xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.12);-webkit-text-stroke:1px rgba(124,252,0,0.3);">02</span>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <div class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--color-primary);box-shadow:0 0 8px var(--color-primary);"></div>
+                                <p class="text-sm sm:text-base font-black tracking-wide whitespace-nowrap" style="color:var(--color-text-primary);">开放世界机器学习</p>
+                            </div>
+                            <p class="text-[10px] font-mono mb-3" style="color:var(--color-text-muted);letter-spacing:0.08em;">OPEN-WORLD MACHINE LEARNING</p>
+                            <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--color-text-secondary);">让模型走出封闭数据集，在分布偏移与非平稳环境中实现鲁棒泛化与持续进化。</p>
+                            <div class="flex flex-wrap gap-1 mb-3">
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">分布外泛化</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">脑启发持续学习</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">测试时自适应</span>
+                            </div>
+                            <div class="h-0.5 rounded-full overflow-hidden" style="background:rgba(124,252,0,0.1);">
+                                <div class="h-full rounded-full" style="width:88%;background:linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));box-shadow:0 0 8px var(--color-primary-glow);"></div>
+                            </div>
+                        </div>
+                        <!-- 03 -->
+                        <div class="relative pl-10 sm:pl-12 py-3 group" style="border-left:1px solid var(--color-border-subtle);">
+                            <span class="absolute left-0 top-1 text-4xl sm:text-5xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.12);-webkit-text-stroke:1px rgba(124,252,0,0.3);">03</span>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <div class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:var(--color-primary);box-shadow:0 0 8px var(--color-primary);"></div>
+                                <p class="text-sm sm:text-base font-black tracking-wide whitespace-nowrap" style="color:var(--color-text-primary);">以数据为中心的AI</p>
+                            </div>
+                            <p class="text-[10px] font-mono mb-3" style="color:var(--color-text-muted);letter-spacing:0.08em;">DATA-CENTRIC ARTIFICIAL INTELLIGENCE</p>
+                            <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--color-text-secondary);">从数据视角重新审视AI系统，通过高质量数据治理与生成提升模型性能与可靠性。</p>
+                            <div class="flex flex-wrap gap-1 mb-3">
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">数据价值评估</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">扩散模型</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">合成数据</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-primary);border:1px solid var(--color-border-subtle);">主动学习</span>
+                            </div>
+                            <div class="h-0.5 rounded-full overflow-hidden" style="background:rgba(124,252,0,0.1);">
+                                <div class="h-full rounded-full" style="width:92%;background:linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));box-shadow:0 0 8px var(--color-primary-glow);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer meta -->
+                    <div class="mt-6 pt-4 flex items-center justify-between text-[8px] font-mono" style="border-top:1px dashed var(--color-border-subtle);color:var(--color-text-muted);">
+                        <span>status: <span style="color:var(--color-primary);">ACTIVE</span></span>
+                        <span>priority: <span style="color:var(--color-primary);">HIGH</span></span>
+                        <span>updated: <span style="color:var(--color-primary);">2025</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 02 · ABOUT / PROFILE ============ -->
+        <section id="about" class="relative" style="padding:var(--section-padding-y) 0;">
+            <div class="mx-auto" style="max-width:var(--max-width);padding:0 var(--page-gutter);">
+                <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+                    <span class="text-[10px] font-mono tracking-[0.2em]" style="color:var(--color-primary);">02 / 03</span>
+                    <span class="text-[10px] font-mono tracking-[0.2em]" style="color:var(--color-text-muted);">— ABOUT</span>
+                </div>
+                <div class="flex flex-col gap-1 mb-10 sm:mb-14">
+                    <h2 style="font-family:var(--font-display);font-size:var(--text-h2);font-weight:800;line-height:1.15;letter-spacing:-0.015em;color:var(--color-text-primary);">关于我</h2>
+                    <span class="text-[11px] font-mono tracking-[0.1em]" style="color:var(--color-text-muted);">PROFILE · EDUCATION · SKILLS · HONORS</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Left: Photo + Stats card -->
+                    <div class="lg:col-span-4 flex flex-col gap-5">
+                        <!-- ID Photo card -->
+                        <div class="relative inline-block max-w-[280px]">
+                            <div class="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2" style="border-color:var(--color-border-strong);"></div>
+                            <div class="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2" style="border-color:var(--color-border-strong);"></div>
+                            <div class="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2" style="border-color:var(--color-border-strong);"></div>
+                            <div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2" style="border-color:var(--color-border-strong);"></div>
+                            <div class="relative overflow-hidden" style="border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:var(--glow-primary);background:radial-gradient(ellipse at 50% 30%, rgba(15,30,5,0.5) 0%, rgba(5,10,0,0.85) 80%);">
+                                <img src="../assets/id-photo.png" alt="黄世鹏" class="w-full block" style="aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(0.95) contrast(1.02) brightness(1.05);">
+                                <div class="absolute inset-0" style="background:repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(124,252,0,0.015) 3px, rgba(124,252,0,0.015) 4px);"></div>
+                                <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 65%, rgba(124,252,0,0.04));"></div>
+                            </div>
+                            <span class="block mt-2.5 text-[9px] font-mono tracking-[0.2]" style="color:var(--color-text-muted);">ID_0x7CFC00 · SUBJECT VERIFIED</span>
+                        </div>
+
+                        <!-- Stats card -->
+                        <div class="relative rounded-sm p-4 sm:p-5 max-w-[280px]" style="background:var(--color-surface);border:1px solid var(--color-border);">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--color-primary);box-shadow:0 0 6px var(--color-primary);"></span>
+                                <span class="text-[9px] font-mono tracking-[0.25em]" style="color:var(--color-primary);">KEY METRICS</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-x-5 gap-y-3">
+                                <div>
+                                    <span class="text-[8px] font-mono tracking-wider block mb-0.5" style="color:var(--color-text-muted);">GPA</span>
+                                    <span class="text-xl font-black font-mono leading-tight" style="color:var(--color-primary);">3.66<span class="text-xs font-normal" style="color:var(--color-text-muted);">/4.0</span></span>
+                                </div>
+                                <div>
+                                    <span class="text-[8px] font-mono tracking-wider block mb-0.5" style="color:var(--color-text-muted);">RANK</span>
+                                    <span class="text-xl font-black font-mono leading-tight" style="color:var(--color-primary);">4<span class="text-xs font-normal" style="color:var(--color-text-muted);">/35</span></span>
+                                </div>
+                                <div>
+                                    <span class="text-[8px] font-mono tracking-wider block mb-0.5" style="color:var(--color-text-muted);">AWARDS</span>
+                                    <span class="text-xl font-black font-mono leading-tight" style="color:var(--color-text-primary);">2<span class="text-xs font-normal" style="color:var(--color-text-muted);"> 国家级</span></span>
+                                </div>
+                                <div>
+                                    <span class="text-[8px] font-mono tracking-wider block mb-0.5" style="color:var(--color-text-muted);">PROJECTS</span>
+                                    <span class="text-xl font-black font-mono leading-tight" style="color:var(--color-text-primary);">3+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Bio + Details -->
+                    <div class="lg:col-span-8 flex flex-col gap-7">
+                        <!-- Bio -->
+                        <div>
+                            <div class="flex items-baseline gap-3 flex-wrap">
+                                <h3 style="font-family:var(--font-display);font-size:var(--text-h3);font-weight:800;color:var(--color-text-primary);">黄世鹏</h3>
+                                <span style="color:var(--color-primary);font-weight:500;font-size:0.65em;font-family:var(--font-mono);letter-spacing:0.1em;">HUANG SHIPENG</span>
+                            </div>
+                            <p class="mt-1.5 text-xs font-mono tracking-wide" style="color:var(--color-primary);">AI Researcher · Perception & Intelligence</p>
+                            <p class="mt-4 text-sm sm:text-[15px] leading-[1.85]" style="color:var(--color-text-secondary);">
+                                郑州大学计算机与人工智能学院硕士研究生（计算机科学 · AI方向），本科毕业于该院软件工程专业。
+                                主要研究方向为<span style="color:var(--color-primary);font-weight:600;">空间具身智能与三维视觉</span>，聚焦世界模型、三维生成与具身 VLA 基础大模型；
+                                同时关注<span style="color:var(--color-primary);font-weight:600;">开放世界机器学习</span>（分布外泛化、脑启发持续学习、测试时自适应）
+                                与<span style="color:var(--color-primary);font-weight:600;">以数据为中心的人工智能</span>方法（数据价值评估、扩散模型、合成数据、主动学习）。
+                            </p>
+                        </div>
+
+                        <!-- Education + Research Areas -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-5" style="border-top:1px solid var(--color-border-subtle);">
+                            <div class="flex flex-col gap-2">
+                                <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);"><i data-lucide="graduation-cap" class="w-3 h-3"></i> EDUCATION</span>
+                                <div class="flex flex-col gap-1.5 mt-1">
+                                    <div class="p-2.5 rounded-sm" style="background:rgba(124,252,0,0.03);border-left:2px solid var(--color-primary);">
+                                        <p class="text-sm font-bold" style="color:var(--color-text-primary);">郑州大学 · 计算机与人工智能学院</p>
+                                        <p class="text-[11px] mt-0.5" style="color:var(--color-text-secondary);">计算机科学（硕士） · AI方向 · 在读</p>
+                                    </div>
+                                    <div class="p-2.5 rounded-sm" style="border-left:2px solid var(--color-border-subtle);">
+                                        <p class="text-sm font-bold" style="color:var(--color-text-secondary);">郑州大学 · 计算机与人工智能学院</p>
+                                        <p class="text-[11px] mt-0.5" style="color:var(--color-text-muted);">软件工程（本科） · 2021.09 — 2025.06</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);"><i data-lucide="crosshair" class="w-3 h-3"></i> KEYWORDS</span>
+                                <div class="flex flex-wrap gap-1.5 mt-1">
+                                    <span class="px-2 py-1 text-[10px] font-mono font-bold rounded-sm" style="background:var(--color-primary-dim);color:var(--color-primary);border:1px solid var(--color-border);">Embodied AI</span>
+                                    <span class="px-2 py-1 text-[10px] font-mono font-bold rounded-sm" style="background:rgba(124,252,0,0.04);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">World Model</span>
+                                    <span class="px-2 py-1 text-[10px] font-mono font-bold rounded-sm" style="background:rgba(124,252,0,0.04);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">3D Vision</span>
+                                    <span class="px-2 py-1 text-[10px] font-mono font-bold rounded-sm" style="background:rgba(124,252,0,0.04);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">Diffusion</span>
+                                    <span class="px-2 py-1 text-[10px] font-mono font-bold rounded-sm" style="background:rgba(124,252,0,0.04);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">NeRF / 3DGS</span>
+                                    <span class="px-2 py-1 text-[10px] font-mono font-bold rounded-sm" style="background:rgba(124,252,0,0.04);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">OOD / Continual</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Awards -->
+                        <div class="pt-5" style="border-top:1px solid var(--color-border-subtle);">
+                            <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);"><i data-lucide="trophy" class="w-3 h-3"></i> HONORS & AWARDS</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                                <div class="flex items-start gap-2.5 p-3 rounded-sm" style="background:rgba(124,252,0,0.04);border-left:2px solid var(--color-primary);">
+                                    <span class="text-[9px] font-mono font-bold mt-0.5" style="color:var(--color-primary);">N2</span>
+                                    <div class="flex flex-col">
+                                        <span class="text-[12px] font-semibold leading-snug" style="color:var(--color-text-primary);">RoboCup 中国机器人大赛</span>
+                                        <span class="text-[10px] mt-0.5" style="color:var(--color-text-muted);">仿真3D组 · <span style="color:var(--color-primary);">全国二等奖</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5 p-3 rounded-sm" style="background:rgba(124,252,0,0.04);border-left:2px solid var(--color-primary);">
+                                    <span class="text-[9px] font-mono font-bold mt-0.5" style="color:var(--color-primary);">P2</span>
+                                    <div class="flex flex-col">
+                                        <span class="text-[12px] font-semibold leading-snug" style="color:var(--color-text-primary);">蓝桥杯程序设计大赛</span>
+                                        <span class="text-[10px] mt-0.5" style="color:var(--color-text-muted);">C/C++ A组 · <span style="color:var(--color-primary);">河南省二等奖</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5 p-3 rounded-sm" style="background:transparent;border:1px solid var(--color-border-subtle);">
+                                    <span class="text-[9px] font-mono font-bold mt-0.5" style="color:var(--color-text-muted);">P3</span>
+                                    <div class="flex flex-col">
+                                        <span class="text-[12px] leading-snug" style="color:var(--color-text-secondary);">蓝桥杯程序设计大赛</span>
+                                        <span class="text-[10px] mt-0.5" style="color:var(--color-text-muted);">C/C++ A组 · 河南省三等奖</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2.5 p-3 rounded-sm" style="background:transparent;border:1px solid var(--color-border-subtle);">
+                                    <span class="text-[9px] font-mono font-bold mt-0.5" style="color:var(--color-text-muted);">SCH</span>
+                                    <div class="flex flex-col">
+                                        <span class="text-[12px] leading-snug" style="color:var(--color-text-secondary);">校级奖学金 · 三好学生</span>
+                                        <span class="text-[10px] mt-0.5" style="color:var(--color-text-muted);">郑州大学 二等/三等奖学金</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack -->
+                        <div class="pt-5" style="border-top:1px solid var(--color-border-subtle);">
+                            <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);"><i data-lucide="terminal" class="w-3 h-3"></i> TECH STACK</span>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="skill-chip">Python</span>
+                                <span class="skill-chip">PyTorch</span>
+                                <span class="skill-chip">C/C++</span>
+                                <span class="skill-chip">Diffusion Models</span>
+                                <span class="skill-chip">3D Vision</span>
+                                <span class="skill-chip">NeRF / 3DGS</span>
+                                <span class="skill-chip">Transformers</span>
+                                <span class="skill-chip">Vue</span>
+                                <span class="skill-chip">Spring Boot</span>
+                                <span class="skill-chip">Redis</span>
+                                <span class="skill-chip">Linux</span>
+                                <span class="skill-chip">Git</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 03 · PROJECTS ============ -->
+        <section id="projects" class="relative" style="background:var(--color-bg-elevated);padding:var(--section-padding-y) 0;border-top:1px solid var(--color-border);">
+            <div class="mx-auto" style="max-width:var(--max-width);padding:0 var(--page-gutter);">
+                <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+                    <span class="text-[10px] font-mono tracking-[0.2em]" style="color:var(--color-primary);">03 / 03</span>
+                    <span class="text-[10px] font-mono tracking-[0.2em]" style="color:var(--color-text-muted);">— PROJECTS</span>
+                </div>
+                <div class="flex flex-col gap-1 mb-10 sm:mb-14">
+                    <h2 style="font-family:var(--font-display);font-size:var(--text-h2);font-weight:800;line-height:1.15;letter-spacing:-0.015em;color:var(--color-text-primary);">项目与研究经历</h2>
+                    <span class="text-[11px] font-mono tracking-[0.1em]" style="color:var(--color-text-muted);">SELECTED WORKS · RESEARCH & ENGINEERING</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                    <!-- Project 1: NLOS (Featured Research) -->
+                    <article class="relative flex flex-col gap-4 p-6 sm:p-7 reveal" style="background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);box-shadow:var(--glow-primary);transition:all .25s var(--ease-out);" onmouseenter="this.style.borderColor='var(--color-primary)';this.style.boxShadow='var(--glow-strong)';" onmouseleave="this.style.borderColor='var(--color-border-strong)';this.style.boxShadow='var(--glow-primary)';">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[9px] font-mono font-bold tracking-[0.1em] rounded-sm" style="background:var(--color-primary);color:var(--color-bg);">FEATURED RESEARCH</span>
+                        </div>
+                        <span class="absolute top-5 right-5 text-5xl sm:text-6xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.08);">01</span>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);font-weight:700;color:var(--color-text-primary);">未来视野 · 非视域智能感知成像</h3>
+                            <span class="text-[10px] font-mono" style="color:var(--color-text-muted);">NLOS PERCEPTION IMAGING · 2023.10 — PRESENT</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--color-text-secondary);">面向公共安全场景的非视域成像系统。研究成员，负责多模态传感器数据融合与目标检测模块，结合深度学习方法重建被遮挡目标的位置、姿态与类别信息，实现"转角看见"的智能感知能力。</p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                            <span class="tag-chip">多模态融合</span>
+                            <span class="tag-chip">目标检测</span>
+                            <span class="tag-chip">非视域成像</span>
+                            <span class="tag-chip">PyTorch</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: RoboCup -->
+                    <article class="relative flex flex-col gap-4 p-6 sm:p-7 reveal" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);transition:all .25s var(--ease-out);" onmouseenter="this.style.borderColor='var(--color-border-strong)';this.style.boxShadow='var(--glow-primary)';" onmouseleave="this.style.borderColor='var(--color-border)';this.style.boxShadow='none';">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[9px] font-mono font-bold tracking-[0.1em] rounded-sm" style="background:var(--color-primary-dim);color:var(--color-primary);border:1px solid var(--color-border);">NATIONAL AWARD</span>
+                        </div>
+                        <span class="absolute top-5 right-5 text-5xl sm:text-6xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.06);">02</span>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);font-weight:700;color:var(--color-text-primary);">RoboCup 仿真3D足球机器人</h3>
+                            <span class="text-[10px] font-mono" style="color:var(--color-text-muted);">ROBOCUP SIMULATION 3D · 2022.11 — 2023.10</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--color-text-secondary);">主力开发。基于 C/C++ 优化机器人底层运动参数（踢球距离/高度/落点/速度）与高层决策策略，设计动态避障路径规划与多智能体协作方案，获 RoboCup 中国赛全国二等奖。</p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                            <span class="tag-chip">运动控制</span>
+                            <span class="tag-chip">路径规划</span>
+                            <span class="tag-chip">多智能体</span>
+                            <span class="tag-chip">C/C++</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Express System -->
+                    <article class="relative flex flex-col gap-4 p-6 sm:p-7 reveal" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);transition:all .25s var(--ease-out);" onmouseenter="this.style.borderColor='var(--color-border-strong)';this.style.boxShadow='var(--glow-primary)';" onmouseleave="this.style.borderColor='var(--color-border)';this.style.boxShadow='none';">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[9px] font-mono font-bold tracking-[0.1em] rounded-sm" style="background:rgba(124,252,0,0.08);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">FULL-STACK</span>
+                        </div>
+                        <span class="absolute top-5 right-5 text-5xl sm:text-6xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.06);">03</span>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);font-weight:700;color:var(--color-text-primary);">卓越快递管理系统</h3>
+                            <span class="text-[10px] font-mono" style="color:var(--color-text-muted);">EXPRESS MANAGEMENT · 2024.02 — 2024.06</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--color-text-secondary);">团队负责人 & 主程。Vue3 前端 + Spring Boot 后端全栈开发，集成 Redis 缓存、JWT 鉴权、RBAC 权限、包裹全流程管理、配送数据可视化大屏与实时地图路线规划。</p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                            <span class="tag-chip">Vue3</span>
+                            <span class="tag-chip">Spring Boot</span>
+                            <span class="tag-chip">Redis</span>
+                            <span class="tag-chip">数据可视化</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Current Research -->
+                    <article class="relative flex flex-col gap-4 p-6 sm:p-7 reveal" style="background:linear-gradient(135deg, rgba(10,22,0,0.9), rgba(5,12,0,0.85));border:1px dashed var(--color-border);border-radius:var(--radius-sm);transition:all .25s var(--ease-out);" onmouseenter="this.style.borderColor='var(--color-border-strong)';this.style.boxShadow='var(--glow-primary)';" onmouseleave="this.style.borderColor='var(--color-border)';this.style.boxShadow='none';">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[9px] font-mono font-bold tracking-[0.1em] rounded-sm animate-pulse" style="background:var(--color-primary-dim);color:var(--color-primary);border:1px solid var(--color-border);">IN PROGRESS</span>
+                            <span class="px-2 py-0.5 text-[9px] font-mono font-bold tracking-[0.1em] rounded-sm" style="background:rgba(124,252,0,0.06);color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);">MSC RESEARCH</span>
+                        </div>
+                        <span class="absolute top-5 right-5 text-5xl sm:text-6xl font-black font-mono leading-none" style="color:rgba(124,252,0,0.06);">04</span>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);font-weight:700;color:var(--color-text-primary);">空间具身智能 · 世界模型与三维生成</h3>
+                            <span class="text-[10px] font-mono" style="color:var(--color-text-muted);">WORLD MODEL · 3D GENERATION · VLA · 2024 — PRESENT</span>
+                        </div>
+                        <p class="text-sm leading-relaxed" style="color:var(--color-text-secondary);">硕士阶段核心研究课题：面向三维场景理解与具身交互的世界模型构建，探索结合扩散模型与 3D 表征（NeRF/3DGS）的场景生成与操控，以及数据-centric 方法在具身 VLA 训练中的应用。</p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                            <span class="tag-chip">World Model</span>
+                            <span class="tag-chip">3DGS / NeRF</span>
+                            <span class="tag-chip">Diffusion</span>
+                            <span class="tag-chip">VLA</span>
+                            <span class="tag-chip">Synthetic Data</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT / FOOTER ============ -->
+        <footer id="contact" class="relative" style="padding:var(--section-padding-y) 0 48px;border-top:1px solid var(--color-border);background:var(--color-bg-elevated);">
+            <div class="mx-auto flex flex-col gap-10" style="max-width:var(--max-width);padding:0 var(--page-gutter);">
+                <span class="text-[10px] font-mono tracking-[0.25em]" style="color:var(--color-primary);">// GET IN TOUCH</span>
+
+                <div>
+                    <h2 style="font-family:var(--font-display);font-size:var(--text-h1);font-weight:900;line-height:1.05;letter-spacing:-0.02em;color:var(--color-text-primary);max-width:800px;text-shadow:0 0 40px rgba(124,252,0,0.15);">
+                        期待与你<br/><span style="color:var(--color-primary);">共同构建智能系统。</span>
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg" style="color:var(--color-text-secondary);">无论是研究合作、学术交流，还是有趣的项目想法，都欢迎联系。</p>
+                    <p class="mt-1.5 text-[11px] font-mono" style="color:var(--color-text-muted);">Open to research collaboration, academic exchange, and meaningful project opportunities.</p>
+                </div>
+
+                <!-- Contact channels -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-5" style="border-top:1px solid var(--color-border-subtle);">
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);">
+                            <i data-lucide="mail" class="w-3 h-3"></i> EMAIL
+                        </span>
+                        <a href="mailto:1290539851@qq.com" class="text-sm font-mono" style="color:var(--color-text-primary);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='var(--color-primary)';" onmouseleave="this.style.color='var(--color-text-primary)';">1290539851@qq.com</a>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);">
+                            <i data-lucide="phone" class="w-3 h-3"></i> PHONE
+                        </span>
+                        <span class="text-sm font-mono" style="color:var(--color-text-primary);">133 3851 6181</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);">
+                            <i data-lucide="map-pin" class="w-3 h-3"></i> LOCATION
+                        </span>
+                        <span class="text-sm font-mono" style="color:var(--color-text-primary);">福建莆田 / 河南郑州</span>
+                    </div>
+                </div>
+
+                <!-- Bottom bar -->
+                <div class="flex items-center justify-between pt-6 flex-wrap gap-3" style="border-top:1px solid var(--color-border-subtle);">
+                    <a href="#hero" class="text-[9px] font-mono tracking-[0.2em] flex items-center gap-1.5" style="color:var(--color-text-muted);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='var(--color-primary)';" onmouseleave="this.style.color='var(--color-text-muted)';">
+                        <i data-lucide="arrow-up" class="w-3 h-3"></i> BACK TO TOP
+                    </a>
+                    <span class="text-[9px] font-mono tracking-[0.15em]" style="color:var(--color-text-muted);">黄世鹏 · HUANG SHIPENG · CS / AI · 2025</span>
+                    <span class="text-[9px] font-mono tracking-[0.15em] flex items-center gap-1.5" style="color:var(--color-primary);">
+                        <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--color-primary);box-shadow:0 0 6px var(--color-primary);"></span>
+                        ALL SYSTEMS NOMINAL
+                    </span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Particles -->
+        <div id="particles" class="fixed inset-0 z-[5] pointer-events-none overflow-hidden"></div>
+    </main>
+
+    <!-- ============ STYLES ============ -->
+    <style>
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+        .tag-chip {
+            display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+            font-size:10px;letter-spacing:0.03em;font-family:var(--font-mono);font-weight:600;
+            color:var(--color-text-secondary);background:rgba(124,252,0,0.05);
+            padding:4px 10px;border-radius:var(--radius-sm);
+            border:1px solid var(--color-border-subtle);
+            transition:all .2s var(--ease-out);
+        }
+        .tag-chip:hover {
+            color:var(--color-primary);border-color:var(--color-border);background:var(--color-primary-dim);
+        }
+        .skill-chip {
+            display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+            font-size:11px;letter-spacing:0.02em;font-family:var(--font-mono);font-weight:600;
+            color:var(--color-text-secondary);background:rgba(124,252,0,0.04);
+            padding:6px 14px;border-radius:var(--radius-sm);
+            border:1px solid var(--color-border-subtle);
+            transition:all .2s var(--ease-out);
+        }
+        .skill-chip:hover {
+            color:var(--color-primary);border-color:var(--color-border);background:var(--color-primary-dim);
+        }
+        .nav-link {
+            font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+            color:var(--color-text-secondary);text-decoration:none;padding:7px 16px;
+            border:1px solid transparent;border-radius:var(--radius-sm);
+            transition:all .15s var(--ease-out);
+        }
+        .nav-link:hover {
+            color:var(--color-primary);border-color:var(--color-border);background:var(--color-primary-dim);
+        }
+
+        @keyframes g-scan { 0%{top:0;} 100%{top:100%;} }
+        @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+        @keyframes streak {
+            0%,100%{transform:translateX(-30px);opacity:.1;}
+            50%{transform:translateX(30px);opacity:.4;}
+        }
+        @keyframes scroll-bar { 0%{transform:translateY(-100%);} 100%{transform:translateY(100%);} }
+        @keyframes float-up {
+            0%{transform:translateY(100vh) scale(0);opacity:0;}
+            10%{opacity:1;}
+            90%{opacity:1;}
+            100%{transform:translateY(-10vh) scale(1);opacity:0;}
+        }
+        @keyframes enter-pulse {
+            0%,100%{opacity:0.6;text-shadow:0 0 8px var(--color-primary-glow);}
+            50%{opacity:1;text-shadow:0 0 20px var(--color-primary-glow),0 0 40px var(--color-primary-glow);}
+        }
+        @keyframes arrow-bounce {
+            0%,100%{transform:rotate(45deg) translateY(0);opacity:0.5;}
+            50%{transform:rotate(45deg) translateY(4px);opacity:1;}
+        }
+        @keyframes hero-flash {
+            0%{opacity:0;}
+            30%{opacity:1;}
+            100%{opacity:0;}
+        }
+        .particle {
+            position:absolute;width:2px;height:2px;border-radius:50%;
+            background:var(--color-primary);box-shadow:0 0 6px var(--color-primary-glow);
+            animation:float-up linear infinite;
+        }
+        .particle:nth-child(3n){width:3px;height:3px;background:var(--color-primary-light);}
+        .particle:nth-child(5n){width:1px;height:1px;background:var(--color-text-primary);}
+
+        .reveal {
+            opacity:0;transform:translateY(24px);
+            transition:opacity .6s var(--ease-out), transform .6s var(--ease-out);
+        }
+        .reveal.shown { opacity:1;transform:translateY(0); }
+
+        #navbar.scrolled {
+            background:rgba(5,8,0,0.92) !important;
+            backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--color-border-subtle);
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+            .reveal{opacity:1;transform:none;}
+        }
+        @media (max-width: 767px) {
+            #hero-portrait { display: none !important; }
+        }
+        @media (max-width: 767px) {
+            #hero div[style*="display:flex"] > div[style*="max-width:620px"] {
+                max-width: 100% !important;
+                padding-right: 0 !important;
+            }
+        }
+    </style>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Particles
+            var pc = document.getElementById('particles');
+            for (var i=0; i<25; i++) {
+                var p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = (Math.random()*100)+'%';
+                p.style.animationDuration = (8+Math.random()*14)+'s';
+                p.style.animationDelay = (Math.random()*12)+'s';
+                p.style.opacity = (0.1+Math.random()*0.35);
+                pc.appendChild(p);
+            }
+            // Reveal
+            var els = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                var obs = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(e) {
+                        if (e.isIntersecting) { e.target.classList.add('shown'); obs.unobserve(e.target); }
+                    });
+                }, {threshold:0.1});
+                els.forEach(function(el){obs.observe(el);});
+            } else { els.forEach(function(el){el.classList.add('shown');}); }
+            // Nav
+            var nav = document.getElementById('navbar');
+            window.addEventListener('scroll', function(){
+                if ((window.scrollY||0) > 60) nav.classList.add('scrolled');
+                else nav.classList.remove('scrolled');
+            }, {passive:true});
+
+            // ===== COVER PAGE ENTER LOGIC =====
+            var hero = document.getElementById('hero');
+            var heroContent = document.getElementById('hero-content');
+            var heroBg = document.getElementById('hero-bg');
+            var heroHint = document.getElementById('hero-enter-hint');
+            var heroFlash = document.getElementById('hero-flash');
+            var heroScan = document.getElementById('hero-scanline');
+            var researchSection = document.getElementById('research');
+            var isEntering = false;
+
+            function isAtCover() {
+                return (window.scrollY || document.documentElement.scrollTop) < 10;
+            }
+
+            function playEnterFX() {
+                // Flash effect
+                heroFlash.style.transition = 'opacity 0.15s ease-out';
+                heroFlash.style.opacity = '1';
+                setTimeout(function(){
+                    heroFlash.style.transition = 'opacity 0.4s ease-out';
+                    heroFlash.style.opacity = '0';
+                }, 150);
+                // Scanline sweep
+                heroScan.style.opacity = '1';
+                heroScan.style.transition = 'none';
+                heroScan.style.top = '0';
+                setTimeout(function(){
+                    heroScan.style.transition = 'top 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s ease-out';
+                    heroScan.style.top = '100%';
+                    heroScan.style.opacity = '0';
+                }, 20);
+                // Fade out hint
+                heroHint.style.transition = 'opacity 0.3s ease-out';
+                heroHint.style.opacity = '0';
+            }
+
+            function enterPortfolio(target) {
+                if (isEntering) return;
+                isEntering = true;
+                playEnterFX();
+                var dest = document.querySelector(target) || researchSection;
+                setTimeout(function(){
+                    dest.scrollIntoView({behavior:'smooth', block:'start'});
+                }, 80);
+                setTimeout(function(){ isEntering = false; }, 1200);
+            }
+
+            // Click anywhere on hero to enter (links handled separately below)
+            hero.addEventListener('click', function(e){
+                if (e.target.closest('a, button')) return; // links handled by anchor handler
+                enterPortfolio('#research');
+            });
+
+            // All anchor links - if at cover, play FX then navigate
+            document.querySelectorAll('a[href^="#"]').forEach(function(a){
+                a.addEventListener('click', function(e){
+                    var href = this.getAttribute('href');
+                    if (!href || href === '#') return;
+                    var t = document.querySelector(href);
+                    if (!t) return;
+                    e.preventDefault();
+                    if (isAtCover()) {
+                        playEnterFX();
+                        setTimeout(function(){
+                            t.scrollIntoView({behavior:'smooth', block:'start'});
+                            isEntering = false;
+                        }, 80);
+                        isEntering = true;
+                        setTimeout(function(){ isEntering = false; }, 1200);
+                    } else {
+                        t.scrollIntoView({behavior:'smooth', block:'start'});
+                    }
+                });
+            });
+
+            // First wheel scroll triggers enter
+            var wheelLocked = false;
+            window.addEventListener('wheel', function(e){
+                if (wheelLocked) return;
+                if (isAtCover() && e.deltaY > 5) {
+                    wheelLocked = true;
+                    e.preventDefault();
+                    enterPortfolio('#research');
+                    setTimeout(function(){ wheelLocked = false; }, 1200);
+                }
+            }, {passive:false});
+
+            // Touch swipe for mobile
+            var touchStartY = 0;
+            hero.addEventListener('touchstart', function(e){
+                touchStartY = e.touches[0].clientY;
+            }, {passive:true});
+            hero.addEventListener('touchmove', function(e){
+                if (wheelLocked) return;
+                var dy = touchStartY - e.touches[0].clientY;
+                if (isAtCover() && dy > 25) {
+                    wheelLocked = true;
+                    enterPortfolio('#research');
+                    setTimeout(function(){ wheelLocked = false; }, 1200);
+                }
+            }, {passive:true});
+
+            // Keyboard Enter/Space/ArrowDown to enter
+            document.addEventListener('keydown', function(e){
+                if (!isAtCover()) return;
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    enterPortfolio('#research');
+                }
+            });
+
+            // Parallax + fade on scroll
+            function updateHeroParallax() {
+                var scrollY = window.scrollY || document.documentElement.scrollTop;
+                var heroH = hero.offsetHeight;
+                if (scrollY < heroH) {
+                    var p = scrollY / heroH;
+                    var opacity = Math.max(0, 1 - p * 1.5);
+                    heroContent.style.opacity = opacity;
+                    heroContent.style.transform = 'translateY(' + (scrollY * 0.35) + 'px) scale(' + (1 - p * 0.04) + ')';
+                    heroBg.style.opacity = 1 - p * 0.7;
+                    heroBg.style.transform = 'scale(' + (1 + p * 0.08) + ')';
+                    if (p > 0.2) {
+                        heroHint.style.opacity = '0';
+                    } else {
+                        heroHint.style.opacity = String(1 - p * 5);
+                    }
+                } else {
+                    heroContent.style.opacity = '0';
+                    heroBg.style.opacity = '0.3';
+                    heroHint.style.opacity = '0';
+                }
+                requestAnimationFrame(updateHeroParallax);
+            }
+            requestAnimationFrame(updateHeroParallax);
+        });
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

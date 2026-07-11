@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术名片</title>
+    <style id="theme-vars">
+:root {
+  /* === Primary Palette: Acid Green Cyberpunk === */
+  --cs-primary: #7CFC00;
+  --cs-primary-dark: #5CB300;
+  --cs-primary-light: #9FFF33;
+  --cs-primary-glow: rgba(124, 252, 0, 0.45);
+  --cs-primary-soft: rgba(124, 252, 0, 0.08);
+
+  /* === Surface (Dark Tech) === */
+  --cs-bg: #050800;
+  --cs-surface: rgba(10, 18, 0, 0.75);
+  --cs-card: rgba(10, 20, 0, 0.6);
+  --cs-card-border: rgba(124, 252, 0, 0.25);
+
+  /* === Text === */
+  --cs-text-primary: #F0FFE0;
+  --cs-text-secondary: #A8CC88;
+  --cs-text-muted: #5A7A3A;
+
+  /* === Typography === */
+  --cs-font-display: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --cs-font-body: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+
+  /* === Radius === */
+  --cs-radius-sm: 4px;
+  --cs-radius-md: 8px;
+  --cs-radius-lg: 12px;
+
+  /* === Shadows === */
+  --cs-glow: 0 0 40px rgba(124, 252, 0, 0.25);
+  --cs-glow-strong: 0 0 60px rgba(124, 252, 0, 0.4);
+}
+
+.dark {
+  --cs-primary: #7CFC00;
+  --cs-bg: #050800;
+  --cs-surface: rgba(10, 18, 0, 0.75);
+  --cs-card: rgba(10, 20, 0, 0.6);
+  --cs-text-primary: #F0FFE0;
+  --cs-text-secondary: #A8CC88;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-card: var(--cs-card);
+    --color-primary: var(--cs-primary);
+  }
+  @layer base {
+    body { background: var(--cs-surface); color: var(--cs-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased overflow-hidden" style="background: var(--cs-bg);">
+    <main class="relative w-full h-screen flex items-center justify-center overflow-hidden">
+
+      <!-- === HERO BACKGROUND IMAGE (with composited ID photo) === -->
+      <div class="absolute inset-0 z-0">
+        <img src="../assets/poster-with-photo.jpg" alt="Cyber AI Researcher" class="w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse at 40% 50%, transparent 20%, rgba(5,8,0,0.4) 60%, rgba(5,8,0,0.85) 100%);"></div>
+        <div class="absolute inset-x-0 bottom-0 h-2/5" style="background: linear-gradient(to top, rgba(5,8,0,0.9), transparent);"></div>
+        <div class="absolute inset-x-0 top-0 h-1/3" style="background: linear-gradient(to bottom, rgba(5,8,0,0.5), transparent);"></div>
+        <div class="absolute inset-y-0 right-0 w-1/3" style="background: linear-gradient(to left, rgba(5,8,0,0.55), transparent);"></div>
+      </div>
+
+      <!-- === ANIMATED SCAN LINE === -->
+      <div class="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+        <div class="absolute left-0 right-0 h-px" style="top: 0; background: linear-gradient(90deg, transparent, var(--cs-primary), transparent); opacity: 0.6; animation: scan-line 5s linear infinite;"></div>
+      </div>
+
+      <!-- === LEFT EDGE: Vertical label & coordinate marks === -->
+      <div class="absolute left-0 top-0 bottom-0 z-20 w-10 sm:w-14 pointer-events-none flex flex-col justify-between py-8">
+        <!-- Top coordinate -->
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-px h-8" style="background: linear-gradient(to bottom, var(--cs-primary), transparent);"></div>
+          <span class="text-[8px] sm:text-[9px] font-mono tracking-widest" style="color: var(--cs-primary); writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);">N 39.9° E 116.3°</span>
+        </div>
+        <!-- Center cross mark -->
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-2 h-2 rotate-45" style="border: 1px solid var(--cs-primary);"></div>
+          <div class="w-px flex-1 min-h-[60px]" style="background: linear-gradient(to bottom, var(--cs-primary), transparent, var(--cs-primary));"></div>
+          <div class="w-2 h-2 rotate-45" style="border: 1px solid var(--cs-primary);"></div>
+        </div>
+        <!-- Bottom vertical label -->
+        <div class="flex flex-col items-center gap-2">
+          <span class="text-[8px] sm:text-[9px] font-mono font-bold tracking-[0.4em]" style="color: var(--cs-primary); writing-mode: vertical-rl; text-orientation: mixed; text-shadow: 0 0 8px var(--cs-primary-glow);">VISUAL ACADEMIC PROFILE / 2025</span>
+          <div class="w-px h-8" style="background: linear-gradient(to top, var(--cs-primary), transparent);"></div>
+        </div>
+      </div>
+
+      <!-- === RIGHT EDGE: Tick marks === -->
+      <div class="absolute right-2 sm:right-4 top-0 bottom-0 z-20 pointer-events-none flex flex-col justify-center gap-3 py-16">
+        <div class="flex items-center gap-2 justify-end">
+          <span class="text-[7px] sm:text-[8px] font-mono" style="color: var(--cs-text-muted);">01</span>
+          <div class="w-3 sm:w-5 h-px" style="background: var(--cs-primary);"></div>
+        </div>
+        <div class="flex items-center gap-2 justify-end">
+          <span class="text-[7px] sm:text-[8px] font-mono" style="color: var(--cs-text-muted);">02</span>
+          <div class="w-4 sm:w-7 h-px" style="background: var(--cs-primary); opacity: 0.6;"></div>
+        </div>
+        <div class="flex items-center gap-2 justify-end">
+          <span class="text-[7px] sm:text-[8px] font-mono" style="color: var(--cs-text-muted);">03</span>
+          <div class="w-2 sm:w-4 h-px" style="background: var(--cs-primary); opacity: 0.4;"></div>
+        </div>
+      </div>
+
+      <!-- === TOP-LEFT: Identity & Tech Header === -->
+      <div class="absolute top-0 left-0 z-20 pt-5 sm:pt-8 pl-14 sm:pl-20 pr-4 pointer-events-none">
+        <!-- Status bar -->
+        <div class="flex items-center gap-3 mb-2 sm:mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--cs-primary); box-shadow: 0 0 8px var(--cs-primary);"></span>
+            <span class="text-[8px] sm:text-[9px] font-mono font-bold tracking-[0.3em]" style="color: var(--cs-primary);">SYS_ONLINE</span>
+          </div>
+          <div class="h-px w-6 sm:w-10" style="background: rgba(124,252,0,0.3);"></div>
+          <span class="text-[8px] sm:text-[9px] font-mono tracking-[0.2em]" style="color: var(--cs-text-muted);">NODE_0x7CFC00</span>
+          <div class="h-px w-6 sm:w-10" style="background: rgba(124,252,0,0.3);"></div>
+          <span class="text-[8px] sm:text-[9px] font-mono tracking-[0.2em]" style="color: var(--cs-text-muted);">v2.5</span>
+        </div>
+        <!-- Identity block -->
+        <div class="flex items-start gap-3 sm:gap-4">
+          <!-- Vertical accent bar -->
+          <div class="flex flex-col items-center gap-1 pt-1">
+            <div class="w-0.5 h-3 sm:h-4" style="background: var(--cs-primary); box-shadow: 0 0 6px var(--cs-primary-glow);"></div>
+            <div class="w-1.5 h-1.5 rounded-full" style="background: var(--cs-primary); box-shadow: 0 0 6px var(--cs-primary);"></div>
+            <div class="w-0.5 flex-1 min-h-[20px]" style="background: linear-gradient(to bottom, var(--cs-primary), transparent);"></div>
+          </div>
+          <div>
+            <!-- Name -->
+            <h1 class="text-xl sm:text-3xl font-black tracking-tight leading-tight" style="color: var(--cs-text-primary); text-shadow: 0 0 20px rgba(124,252,0,0.2); font-family: var(--cs-font-display);">
+              RESEARCHER <span style="color: var(--cs-primary);">PROFILE</span>
+            </h1>
+            <!-- Degree & major -->
+            <p class="mt-0.5 text-xs sm:text-sm font-bold tracking-wide" style="color: var(--cs-text-secondary);">
+              M.S. in Computer Science &middot; Artificial Intelligence
+            </p>
+            <!-- Tags row -->
+            <div class="mt-1.5 sm:mt-2 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm flex items-center gap-1" style="background: rgba(124,252,0,0.12); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.3);">
+                <i data-lucide="box" class="w-2.5 h-2.5"></i> Embodied AI
+              </span>
+              <span class="px-2 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm flex items-center gap-1" style="background: rgba(124,252,0,0.12); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.3);">
+                <i data-lucide="brain" class="w-2.5 h-2.5"></i> ML
+              </span>
+              <span class="px-2 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm flex items-center gap-1" style="background: rgba(124,252,0,0.12); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.3);">
+                <i data-lucide="database" class="w-2.5 h-2.5"></i> Data-Centric AI
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- === RESEARCH DIRECTIONS PANEL (right side) === -->
+      <div class="absolute z-30 pointer-events-none" style="right: 3%; top: 32%; width: clamp(240px, 28vw, 400px);">
+        <div class="relative rounded-sm p-4 sm:p-5 backdrop-blur-md" style="background: linear-gradient(135deg, rgba(5,14,0,0.82) 0%, rgba(8,20,0,0.7) 100%); border: 1px solid rgba(124,252,0,0.35); box-shadow: 0 0 40px rgba(124,252,0,0.15), inset 0 1px 0 rgba(124,252,0,0.15);">
+          <!-- Corner brackets -->
+          <div class="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2" style="border-color: var(--cs-primary);"></div>
+          <div class="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2" style="border-color: var(--cs-primary);"></div>
+          <div class="absolute -bottom-px -left-px w-5 h-5 border-b-2 border-l-2" style="border-color: var(--cs-primary);"></div>
+          <div class="absolute -bottom-px -right-px w-5 h-5 border-b-2 border-r-2" style="border-color: var(--cs-primary);"></div>
+
+          <!-- Panel header -->
+          <div class="flex items-center justify-between mb-3 sm:mb-4 pb-2 sm:pb-3" style="border-bottom: 1px solid rgba(124,252,0,0.2);">
+            <div class="flex items-center gap-2">
+              <div class="relative w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-sm" style="background: rgba(124,252,0,0.15); border: 1px solid rgba(124,252,0,0.4);">
+                <i data-lucide="cpu" class="w-3 h-3 sm:w-3.5 sm:h-3.5" style="color: var(--cs-primary);"></i>
+              </div>
+              <div>
+                <p class="text-[10px] sm:text-[11px] font-mono font-black tracking-[0.2em] leading-none" style="color: var(--cs-primary); text-shadow: 0 0 8px var(--cs-primary-glow);">RESEARCH</p>
+                <p class="text-[8px] sm:text-[9px] font-mono tracking-[0.15em] mt-0.5" style="color: var(--cs-text-muted);">DIRECTIONS / 研究方向</p>
+              </div>
+            </div>
+            <span class="text-[8px] sm:text-[9px] font-mono px-1.5 py-0.5 rounded-sm" style="background: rgba(124,252,0,0.12); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">3 ITEMS</span>
+          </div>
+
+          <!-- Direction items with numbering -->
+          <div class="flex flex-col gap-3 sm:gap-4">
+            <!-- 01 -->
+            <div class="relative pl-8 sm:pl-10">
+              <span class="absolute left-0 top-0 text-2xl sm:text-3xl font-black font-mono leading-none" style="color: rgba(124,252,0,0.18); -webkit-text-stroke: 1px rgba(124,252,0,0.4);">01</span>
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <div class="w-1 h-1 rounded-full" style="background: var(--cs-primary); box-shadow: 0 0 6px var(--cs-primary);"></div>
+                <p class="text-sm sm:text-base font-black tracking-wide" style="color: var(--cs-text-primary); text-shadow: 0 0 10px rgba(124,252,0,0.4);">空间具身智能</p>
+              </div>
+              <p class="text-[10px] sm:text-xs leading-relaxed" style="color: var(--cs-primary);">世界模型 · 三维生成 · 具身VLA大模型</p>
+              <div class="h-0.5 mt-1.5 rounded-full overflow-hidden" style="background: rgba(124,252,0,0.1);">
+                <div class="h-full rounded-full" style="width: 95%; background: linear-gradient(90deg, var(--cs-primary-dark), var(--cs-primary)); box-shadow: 0 0 8px var(--cs-primary-glow);"></div>
+              </div>
+            </div>
+            <!-- 02 -->
+            <div class="relative pl-8 sm:pl-10">
+              <span class="absolute left-0 top-0 text-2xl sm:text-3xl font-black font-mono leading-none" style="color: rgba(124,252,0,0.18); -webkit-text-stroke: 1px rgba(124,252,0,0.4);">02</span>
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <div class="w-1 h-1 rounded-full" style="background: var(--cs-primary); box-shadow: 0 0 6px var(--cs-primary);"></div>
+                <p class="text-sm sm:text-base font-black tracking-wide" style="color: var(--cs-text-primary); text-shadow: 0 0 10px rgba(124,252,0,0.4);">开放世界机器学习</p>
+              </div>
+              <p class="text-[10px] sm:text-xs leading-relaxed" style="color: var(--cs-primary);">分布外泛化 · 脑启发持续学习 · 测试时自适应</p>
+              <div class="h-0.5 mt-1.5 rounded-full overflow-hidden" style="background: rgba(124,252,0,0.1);">
+                <div class="h-full rounded-full" style="width: 88%; background: linear-gradient(90deg, var(--cs-primary-dark), var(--cs-primary)); box-shadow: 0 0 8px var(--cs-primary-glow);"></div>
+              </div>
+            </div>
+            <!-- 03 -->
+            <div class="relative pl-8 sm:pl-10">
+              <span class="absolute left-0 top-0 text-2xl sm:text-3xl font-black font-mono leading-none" style="color: rgba(124,252,0,0.18); -webkit-text-stroke: 1px rgba(124,252,0,0.4);">03</span>
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <div class="w-1 h-1 rounded-full" style="background: var(--cs-primary); box-shadow: 0 0 6px var(--cs-primary);"></div>
+                <p class="text-sm sm:text-base font-black tracking-wide" style="color: var(--cs-text-primary); text-shadow: 0 0 10px rgba(124,252,0,0.4);">以数据为中心的人工智能</p>
+              </div>
+              <p class="text-[10px] sm:text-xs leading-relaxed" style="color: var(--cs-primary);">数据价值评估 · 扩散模型 · 合成数据 · 主动学习</p>
+              <div class="h-0.5 mt-1.5 rounded-full overflow-hidden" style="background: rgba(124,252,0,0.1);">
+                <div class="h-full rounded-full" style="width: 92%; background: linear-gradient(90deg, var(--cs-primary-dark), var(--cs-primary)); box-shadow: 0 0 8px var(--cs-primary-glow);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags row -->
+          <div class="mt-3 sm:mt-4 pt-2 sm:pt-3 flex flex-wrap gap-1" style="border-top: 1px dashed rgba(124,252,0,0.15);">
+            <span class="px-1.5 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm" style="background: rgba(124,252,0,0.1); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">World Model</span>
+            <span class="px-1.5 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm" style="background: rgba(124,252,0,0.1); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">3D Gen</span>
+            <span class="px-1.5 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm" style="background: rgba(124,252,0,0.1); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">VLA</span>
+            <span class="px-1.5 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm" style="background: rgba(124,252,0,0.1); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">OOD</span>
+            <span class="px-1.5 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm" style="background: rgba(124,252,0,0.1); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">Diffusion</span>
+            <span class="px-1.5 py-0.5 text-[7px] sm:text-[9px] font-mono font-bold tracking-wider rounded-sm" style="background: rgba(124,252,0,0.1); color: var(--cs-primary); border: 1px solid rgba(124,252,0,0.25);">Active Learn</span>
+          </div>
+
+          <!-- Footer status line -->
+          <div class="mt-2 sm:mt-3 flex items-center justify-between text-[7px] sm:text-[8px] font-mono" style="color: var(--cs-text-muted);">
+            <span>status: <span style="color: var(--cs-primary);">ACTIVE</span></span>
+            <span>priority: <span style="color: var(--cs-primary);">HIGH</span></span>
+            <span>updated: <span style="color: var(--cs-primary);">2025</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- === BOTTOM INFO BAR === -->
+      <div class="absolute bottom-0 left-0 right-0 z-20 pl-14 sm:pl-20 pr-4 sm:pr-8 pb-4 sm:pb-6 pointer-events-none">
+        <!-- Horizontal data strip -->
+        <div class="flex items-stretch gap-0 mb-3 sm:mb-4">
+          <!-- Data cell 1 -->
+          <div class="px-3 sm:px-4 py-1.5 sm:py-2 flex items-center gap-2" style="border-left: 2px solid var(--cs-primary); background: rgba(5,12,0,0.6);">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color: var(--cs-primary);"></i>
+            <div>
+              <p class="text-[8px] sm:text-[9px] font-mono tracking-wider leading-none" style="color: var(--cs-text-muted);">DEGREE</p>
+              <p class="text-xs sm:text-sm font-black leading-tight mt-0.5" style="color: var(--cs-text-primary);">计算机科学 · 硕士</p>
+            </div>
+          </div>
+          <!-- Divider -->
+          <div class="w-px" style="background: rgba(124,252,0,0.3);"></div>
+          <!-- Data cell 2 -->
+          <div class="px-3 sm:px-4 py-1.5 sm:py-2 flex items-center gap-2" style="background: rgba(5,12,0,0.4);">
+            <i data-lucide="brain" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color: var(--cs-primary);"></i>
+            <div>
+              <p class="text-[8px] sm:text-[9px] font-mono tracking-wider leading-none" style="color: var(--cs-text-muted);">FIELD</p>
+              <p class="text-xs sm:text-sm font-black leading-tight mt-0.5" style="color: var(--cs-text-primary);">AI / Embodied Intelligence</p>
+            </div>
+          </div>
+          <!-- Divider -->
+          <div class="w-px" style="background: rgba(124,252,0,0.3);"></div>
+          <!-- Data cell 3 -->
+          <div class="px-3 sm:px-4 py-1.5 sm:py-2 flex items-center gap-2 hidden sm:flex" style="background: rgba(5,12,0,0.2);">
+            <i data-lucide="target" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color: var(--cs-primary);"></i>
+            <div>
+              <p class="text-[8px] sm:text-[9px] font-mono tracking-wider leading-none" style="color: var(--cs-text-muted);">FOCUS</p>
+              <p class="text-xs sm:text-sm font-black leading-tight mt-0.5" style="color: var(--cs-text-primary);">World Model + Data-Centric AI</p>
+            </div>
+          </div>
+          <!-- Spacer -->
+          <div class="flex-1"></div>
+          <!-- System status -->
+          <div class="px-3 sm:px-4 py-1.5 sm:py-2 flex items-center gap-2" style="border-right: 2px solid var(--cs-primary); background: rgba(5,12,0,0.6);">
+            <div class="flex flex-col items-end">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--cs-primary); box-shadow: 0 0 6px var(--cs-primary);"></span>
+                <span class="text-[8px] sm:text-[9px] font-mono font-bold tracking-[0.2em]" style="color: var(--cs-primary);">ONLINE</span>
+              </div>
+              <span class="text-[7px] sm:text-[8px] font-mono tracking-wider" style="color: var(--cs-text-muted);">sys.v2.0 / stable</span>
+            </div>
+          </div>
+        </div>
+        <!-- Bottom accent line with ticks -->
+        <div class="relative">
+          <div class="h-px w-full" style="background: linear-gradient(90deg, var(--cs-primary) 0%, rgba(124,252,0,0.4) 40%, rgba(124,252,0,0.1) 100%);"></div>
+          <div class="absolute top-0 left-0 w-8 h-px" style="background: var(--cs-primary); box-shadow: 0 0 8px var(--cs-primary);"></div>
+          <div class="absolute -bottom-4 left-0 text-[7px] sm:text-[8px] font-mono tracking-wider" style="color: var(--cs-text-muted);">
+            MAJOR: COMPUTER SCIENCE
+          </div>
+          <div class="absolute -bottom-4 right-0 text-[7px] sm:text-[8px] font-mono tracking-wider" style="color: var(--cs-text-muted);">
+            DIRECTION: ARTIFICIAL INTELLIGENCE
+          </div>
+        </div>
+      </div>
+
+      <!-- === Floating particles === -->
+      <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none" id="particles"></div>
+
+      <!-- === Diagonal light streaks === -->
+      <div class="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+        <div class="absolute" style="top: 15%; left: -15%; width: 70%; height: 1px; background: linear-gradient(90deg, transparent, var(--cs-primary), transparent); transform: rotate(-12deg); opacity: 0.3; animation: streak-h 6s ease-in-out infinite;"></div>
+        <div class="absolute" style="top: 70%; right: -10%; width: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--cs-primary), transparent); transform: rotate(18deg); opacity: 0.2; animation: streak-h 7s ease-in-out infinite 1.5s;"></div>
+      </div>
+
+      <!-- === Small floating data labels === -->
+      <div class="absolute z-20 pointer-events-none" style="top: 22%; right: 6%;">
+        <div class="flex items-center gap-1.5 px-2 py-1 rounded-sm backdrop-blur-sm text-[7px] sm:text-[8px] font-mono" style="background: rgba(5,12,0,0.5); border: 1px solid rgba(124,252,0,0.2); color: var(--cs-text-muted);">
+          <span class="w-1 h-1 rounded-full" style="background: var(--cs-primary);"></span>
+          <span>gpu: <span style="color: var(--cs-primary);">98.7%</span></span>
+        </div>
+      </div>
+      <div class="absolute z-20 pointer-events-none" style="top: 28%; right: 3%;">
+        <div class="flex items-center gap-1.5 px-2 py-1 rounded-sm backdrop-blur-sm text-[7px] sm:text-[8px] font-mono" style="background: rgba(5,12,0,0.5); border: 1px solid rgba(124,252,0,0.2); color: var(--cs-text-muted);">
+          <span class="w-1 h-1 rounded-full" style="background: var(--cs-primary);"></span>
+          <span>mem: <span style="color: var(--cs-primary);">76.3%</span></span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Custom Animations & Styles -->
+    <style>
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes float-up {
+        0% { transform: translateY(100vh) scale(0); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+      }
+      @keyframes streak-h {
+        0%, 100% { transform: translateX(-30px); opacity: 0.15; }
+        50% { transform: translateX(30px); opacity: 0.5; }
+      }
+      @keyframes scan-line {
+        0% { top: 0; }
+        100% { top: 100%; }
+      }
+      @keyframes scan-h {
+        0%, 100% { top: 20%; opacity: 0.3; }
+        50% { top: 80%; opacity: 0.8; }
+      }
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: var(--cs-primary);
+        box-shadow: 0 0 6px var(--cs-primary-glow);
+        animation: float-up linear infinite;
+      }
+      .particle:nth-child(3n) {
+        width: 3px;
+        height: 3px;
+        background: var(--cs-primary-light);
+        box-shadow: 0 0 8px rgba(159,255,51,0.5);
+      }
+      .particle:nth-child(5n) {
+        width: 1px;
+        height: 1px;
+        background: var(--cs-text-primary);
+        box-shadow: 0 0 4px rgba(240,255,224,0.5);
+      }
+    </style>
+
+    <script>
+      (function() {
+        var container = document.getElementById('particles');
+        for (var i = 0; i < 35; i++) {
+          var p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = (Math.random() * 100) + '%';
+          p.style.animationDuration = (6 + Math.random() * 12) + 's';
+          p.style.animationDelay = (Math.random() * 10) + 's';
+          p.style.opacity = (0.15 + Math.random() * 0.5);
+          container.appendChild(p);
+        }
+      })();
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
+

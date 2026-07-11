@@ -1,0 +1,81 @@
+/* ============================================================
+   Brand CSS — Acid Green Cyberpunk AI Researcher Portfolio
+   Computer Science · Embodied AI / World Model / Data-Centric AI
+   Style: Dark cyberpunk · acid green (#7CFC00) · HUD / holographic
+   ============================================================ */
+
+:root {
+  /* ---- Primary: Acid Green (matches poster) ---- */
+  --color-primary: #7CFC00;
+  --color-primary-dark: #5CB300;
+  --color-primary-light: #9FFF33;
+  --color-primary-glow: rgba(124, 252, 0, 0.45);
+  --color-primary-soft: rgba(124, 252, 0, 0.08);
+  --color-primary-dim: rgba(124, 252, 0, 0.12);
+
+  /* ---- Surface (Dark Tech) ---- */
+  --color-bg: #050800;
+  --color-bg-elevated: #0a1000;
+  --color-surface: rgba(10, 20, 0, 0.7);
+  --color-surface-solid: #0a1200;
+  --color-surface-hover: rgba(15, 30, 0, 0.8);
+
+  /* ---- Borders ---- */
+  --color-border: rgba(124, 252, 0, 0.2);
+  --color-border-subtle: rgba(124, 252, 0, 0.08);
+  --color-border-strong: rgba(124, 252, 0, 0.4);
+
+  /* ---- Text ---- */
+  --color-text-primary: #F0FFE0;
+  --color-text-secondary: #A8CC88;
+  --color-text-muted: #5A7A3A;
+
+  /* ---- Semantic States ---- */
+  --state-success: #7CFC00;
+  --state-warning: #EAB308;
+  --state-error: #EF4444;
+  --state-info: #00E5FF;
+
+  /* ---- Typography ---- */
+  --font-display: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace;
+
+  /* ---- Type Scale ---- */
+  --text-hero: clamp(48px, 8vw, 120px);
+  --text-h1: clamp(36px, 5vw, 64px);
+  --text-h2: clamp(26px, 3.2vw, 40px);
+  --text-h3: clamp(18px, 1.8vw, 24px);
+  --text-body: 15px;
+  --text-body-lg: 17px;
+  --text-caption: 13px;
+  --text-micro: 11px;
+
+  /* ---- Layout ---- */
+  --max-width: 1400px;
+  --page-gutter: clamp(24px, 4vw, 64px);
+  --section-padding-y: clamp(80px, 10vh, 140px);
+
+  /* ---- Shape (sharp tech aesthetic) ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ---- Glow / Shadow ---- */
+  --glow-primary: 0 0 30px rgba(124, 252, 0, 0.25);
+  --glow-strong: 0 0 60px rgba(124, 252, 0, 0.4);
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.03);
+  --shadow-floating: 0 8px 40px rgba(0,0,0,0.5);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --color-primary: #7CFC00;
+  --color-bg: #050800;
+  --color-surface: rgba(10, 20, 0, 0.7);
+  --color-text-primary: #F0FFE0;
+  --color-text-secondary: #A8CC88;
+}

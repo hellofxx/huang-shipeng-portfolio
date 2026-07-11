@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; background: #111; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .container { position: relative; }
+  img { display: block; max-width: 100vw; max-height: 100vh; }
+  .circle-overlay {
+    position: absolute;
+    border: 3px solid #FF00FF;
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 0 10px #FF00FF;
+  }
+  .circle-overlay:active { cursor: grabbing; }
+  .handle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: yellow;
+    border: 2px solid #FF00FF;
+    border-radius: 50%;
+    cursor: nwse-resize;
+  }
+  .handle.right { right: -8px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
+  .handle.bottom { bottom: -8px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+  .info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #0f0;
+    font: 14px monospace;
+    background: rgba(0,0,0,0.7);
+    padding: 10px;
+  }
+  .btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 10px 20px;
+    background: #0a0;
+    color: #000;
+    border: none;
+    font: bold 16px monospace;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container" id="container">
+  <img id="hero" src="../assets/green-cyber-hero.jpg" />
+  <div class="info" id="info">Drag circle to position. Drag yellow handles to resize.</div>
+  <button class="btn" id="btn">Save Coordinates</button>
+</div>
+<script>
+const img = document.getElementById('hero');
+const container = document.getElementById('container');
+const info = document.getElementById('info');
+const btn = document.getElementById('btn');
+
+let circle = document.createElement('div');
+circle.className = 'circle-overlay';
+circle.style.width = '100px';
+circle.style.height = '100px';
+circle.style.left = '250px';
+circle.style.top = '550px';
+container.appendChild(circle);
+
+let handleR = document.createElement('div');
+handleR.className = 'handle right';
+circle.appendChild(handleR);
+
+let handleB = document.createElement('div');
+handleB.className = 'handle bottom';
+circle.appendChild(handleB);
+
+let dragging = null;
+let startX, startY, startLeft, startTop, startW, startH;
+
+function getOrigCoords() {
+  const displayW = img.clientWidth;
+  const displayH = img.clientHeight;
+  const scaleX = 912 / displayW;
+  const scaleY = 1216 / displayH;
+  const cLeft = parseInt(circle.style.left);
+  const cTop = parseInt(circle.style.top);
+  const cSize = parseInt(circle.style.width);
+  const origCX = Math.round((cLeft + cSize/2) * scaleX);
+  const origCY = Math.round((cTop + cSize/2) * scaleY);
+  const origR = Math.round(cSize/2 * Math.max(scaleX, scaleY));
+  return { origCX, origCY, origR };
+}
+
+function updateInfo() {
+  const { origCX, origCY, origR } = getOrigCoords();
+  info.textContent = `Original image: center=(${origCX}, ${origCY}) radius=${origR}\nDisplay: left=${circle.style.left} top=${circle.style.top} size=${circle.style.width}`;
+}
+
+circle.addEventListener('mousedown', (e) => {
+  if (e.target === handleR || e.target === handleB) return;
+  dragging = 'move';
+  startX = e.clientX;
+  startY = e.clientY;
+  startLeft = parseInt(circle.style.left);
+  startTop = parseInt(circle.style.top);
+  e.preventDefault();
+});
+
+handleR.addEventListener('mousedown', (e) => {
+  dragging = 'resize-r';
+  startX = e.clientX;
+  startW = parseInt(circle.style.width);
+  e.preventDefault();
+});
+
+handleB.addEventListener('mousedown', (e) => {
+  dragging = 'resize-b';
+  startY = e.clientY;
+  startH = parseInt(circle.style.height);
+  e.preventDefault();
+});
+
+document.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  if (dragging === 'move') {
+    circle.style.left = (startLeft + e.clientX - startX) + 'px';
+    circle.style.top = (startTop + e.clientY - startY) + 'px';
+  } else if (dragging === 'resize-r') {
+    const dx = e.clientX - startX;
+    const newW = Math.max(30, startW + dx * 2);
+    circle.style.width = newW + 'px';
+    circle.style.height = newW + 'px';
+  } else if (dragging === 'resize-b') {
+    const dy = e.clientY - startY;
+    const newH = Math.max(30, parseInt(circle.style.height) + dy * 2);
+    circle.style.width = newH + 'px';
+    circle.style.height = newH + 'px';
+  }
+  updateInfo();
+});
+
+document.addEventListener('mouseup', () => { dragging = null; });
+
+btn.addEventListener('click', () => {
+  const { origCX, origCY, origR } = getOrigCoords();
+  info.textContent = `SAVED! center=(${origCX}, ${origCY}) radius=${origR}\nCopy these values for the compositing script.`;
+  // Also log to console
+  console.log(`CX=${origCX}\nCY=${origCY}\nR=${origR}`);
+});
+
+updateInfo();
+</script>
+</body>
+</html>

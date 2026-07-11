@@ -1,0 +1,41 @@
+:root {
+  /* === Primary Palette: Acid Green Cyberpunk === */
+  --cs-primary: #7CFC00;
+  --cs-primary-dark: #5CB300;
+  --cs-primary-light: #9FFF33;
+  --cs-primary-glow: rgba(124, 252, 0, 0.45);
+  --cs-primary-soft: rgba(124, 252, 0, 0.08);
+
+  /* === Surface (Dark Tech) === */
+  --cs-bg: #050800;
+  --cs-surface: rgba(10, 18, 0, 0.75);
+  --cs-card: rgba(10, 20, 0, 0.6);
+  --cs-card-border: rgba(124, 252, 0, 0.25);
+
+  /* === Text === */
+  --cs-text-primary: #F0FFE0;
+  --cs-text-secondary: #A8CC88;
+  --cs-text-muted: #5A7A3A;
+
+  /* === Typography === */
+  --cs-font-display: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --cs-font-body: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+
+  /* === Radius === */
+  --cs-radius-sm: 4px;
+  --cs-radius-md: 8px;
+  --cs-radius-lg: 12px;
+
+  /* === Shadows === */
+  --cs-glow: 0 0 40px rgba(124, 252, 0, 0.25);
+  --cs-glow-strong: 0 0 60px rgba(124, 252, 0, 0.4);
+}
+
+.dark {
+  --cs-primary: #7CFC00;
+  --cs-bg: #050800;
+  --cs-surface: rgba(10, 18, 0, 0.75);
+  --cs-card: rgba(10, 20, 0, 0.6);
+  --cs-text-primary: #F0FFE0;
+  --cs-text-secondary: #A8CC88;
+}

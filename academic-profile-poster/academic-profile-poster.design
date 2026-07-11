@@ -1,0 +1,155 @@
+{
+  "data": [
+    {
+      "id": "page-poster",
+      "title": "学术名片海报",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1752163200000,
+      "canvasData": {
+        "x": 48,
+        "y": 36,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/poster.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "绿色赛博人物主视觉",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752163200000,
+      "canvasData": {
+        "x": 24,
+        "y": 516
+      },
+      "devMetadata": {
+        "imageSrc": "assets/green-cyber-hero.jpg"
+      }
+    },
+    {
+      "id": "image-002",
+      "title": "证件照",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752163200000,
+      "canvasData": {
+        "x": 480,
+        "y": 488
+      },
+      "devMetadata": {
+        "imageSrc": "assets/id-photo.jpg"
+      }
+    },
+    {
+      "id": "image-003",
+      "title": "合成主视觉（含证件照）",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752276000000,
+      "canvasData": {
+        "x": 492,
+        "y": 144
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster-with-photo.jpg"
+      }
+    },
+    {
+      "id": "image-v1",
+      "title": "合成v1 (305,630) r20",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752280000000,
+      "canvasData": {
+        "x": 24,
+        "y": 720
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster_v1_center_305_630_r20.jpg"
+      }
+    },
+    {
+      "id": "image-v2",
+      "title": "合成v2 (310,625) r22",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752280000000,
+      "canvasData": {
+        "x": 180,
+        "y": 720
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster_v2_center_310_625_r22.jpg"
+      }
+    },
+    {
+      "id": "image-v3",
+      "title": "合成v3 (295,628) r18",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752280000000,
+      "canvasData": {
+        "x": 336,
+        "y": 720
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster_v3_center_295_628_r18.jpg"
+      }
+    },
+    {
+      "id": "image-v4",
+      "title": "合成v4 (300,635) r20",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752280000000,
+      "canvasData": {
+        "x": 492,
+        "y": 720
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster_v4_center_300_635_r20.jpg"
+      }
+    },
+    {
+      "id": "image-v5",
+      "title": "合成v5 (315,630) r20",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752280000000,
+      "canvasData": {
+        "x": 648,
+        "y": 720
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster_v5_center_315_630_r20.jpg"
+      }
+    },
+    {
+      "id": "image-v6",
+      "title": "合成v6 (308,628) r22",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752280000000,
+      "canvasData": {
+        "x": 804,
+        "y": 720
+      },
+      "devMetadata": {
+        "imageSrc": "assets/poster_v6_center_308_628_r22.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "tablet",
+    "projectName": "学术名片海报",
+    "windowSize": {
+      "width": 1147,
+      "height": 600
+    }
+  }
+}
